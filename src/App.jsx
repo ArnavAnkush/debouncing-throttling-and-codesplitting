@@ -9,6 +9,19 @@ const App = () => {
     let res = await axios.get("https://fakestoreapi.com/products");
     setProductsData(res.data);
   };
+
+  let filteredData = () => {
+    console.log("filter running");
+    let result = productsData.filter((val) => {
+      return val.title.toLowerCase().includes(searchData.toLowerCase());
+    });
+    console.log(result);
+  };
+
+  useEffect(() => {
+    filteredData();
+  }, [searchData]);
+
   useEffect(() => {
     getProducts();
   }, []);
