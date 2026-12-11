@@ -19,7 +19,12 @@ const App = () => {
   };
 
   useEffect(() => {
-    filteredData();
+    if (!searchData) return;
+    let timeout = setTimeout(() => {
+      filteredData();
+    }, 2000);
+
+    return () => clearTimeout(timeout);
   }, [searchData]);
 
   useEffect(() => {
