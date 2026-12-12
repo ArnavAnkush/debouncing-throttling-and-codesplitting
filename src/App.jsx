@@ -4,6 +4,9 @@ import axios from "axios";
 const App = () => {
   const [searchData, setSearchData] = useState(null);
   const [productsData, setProductsData] = useState([]);
+  const [scrollY, setScrollY] = useState(null);
+
+  let throttle = false;
 
   let getProducts = async () => {
     let res = await axios.get("https://fakestoreapi.com/products");
@@ -18,6 +21,7 @@ const App = () => {
     console.log(result);
   };
 
+  // debouncing
   useEffect(() => {
     if (!searchData) return;
     let timeout = setTimeout(() => {
@@ -26,6 +30,23 @@ const App = () => {
 
     return () => clearTimeout(timeout);
   }, [searchData]);
+
+  // throttling
+
+  useEffect(() => {
+    let handleScroll = () => {
+      if (throttle) return;
+      throttle = true;
+      console.log("scroll triggered");
+      setScrollY(window.scrollY);
+      setTimeout(() => {
+        throttle = false;
+      }, 5000);
+    };
+    window.addEventListener("scroll", handleScroll);
+
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   useEffect(() => {
     getProducts();
