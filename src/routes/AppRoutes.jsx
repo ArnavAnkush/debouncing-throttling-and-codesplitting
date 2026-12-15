@@ -1,9 +1,12 @@
-import React from "react";
+import React, { lazy, Suspense } from "react";
 import { createBrowserRouter, RouterProvider } from "react-router";
 import MainLayout from "../layout/MainLayout";
 import App from "../App";
 import Contact from "../pages/Contact";
-import About from "../pages/About";
+import { getUsers } from "../apis/usersApi";
+
+let About = lazy(() => import("../pages/About"));
+let Contact = lazy(() => import("../pages/Contact"));
 
 const AppRoutes = () => {
   let router = createBrowserRouter([
@@ -17,11 +20,21 @@ const AppRoutes = () => {
         },
         {
           path: "contact",
-          element: <Contact />,
+          element: (
+            <Suspense fallback={<h1>Loading Contact ...</h1>}>
+              <Contact />
+            </Suspense>
+          ),
         },
         {
           path: "about",
-          element: <About />,
+          loader: getUsers,
+          hydrateFallbackElement: <h1>Loading Users Data...</h1>,
+          element: (
+            <Suspense fallback={<h1>Loading About ...</h1>}>
+              <About />
+            </Suspense>
+          ),
         },
       ],
     },
